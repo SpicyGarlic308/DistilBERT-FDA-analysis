@@ -14,7 +14,7 @@ unform_df = json.dumps(data['results'])
 df = json.loads(unform_df)
 df = pd.DataFrame.from_dict(pd.json_normalize(df), orient='columns')
 # df = df[columns_to_keep]
-train_df = df.sample(250, random_state = 42)
+train_df = df.sample(250, random_state = 42) # make train dataset to put your own categories in later from a random selection of 250 entries
 
-train_df.to_csv(r'C:\Users\hunte\Webscrapers\FDA_DistilBERT project\train_set.csv', index = False)
-df.to_csv(r'C:\Users\hunte\Webscrapers\FDA_DistilBERT project\full_set.csv', index = False)
+train_df.to_csv(r'your save location\train_set.csv', index = False)
+df.to_csv(r'your save location\full_set.csv', index = False)
