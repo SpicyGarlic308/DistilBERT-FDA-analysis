@@ -1,3 +1,4 @@
+# put your own save location in!!!!
 import pandas as pd
 import json
 from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
@@ -18,6 +19,8 @@ from tensorflow.keras import layers
 from tensorflow.keras.layers import Dense, Dropout, Flatten, Conv1D, MaxPooling1D, Embedding
 
 MAX_SEQUENCE_LENGTH = 64
+out_dir = Path("your save location")
+out_dir.mkdir(parents=True, exist_ok=True)
 
 # helper functions to normalize corpus
 def normalize_document(doc):
@@ -73,9 +76,6 @@ def encode(texts):
         return_tensors="np",
     )
     return enc["input_ids"], enc["attention_mask"]
-
-out_dir = Path("C:/Users/hunte/Webscrapers/FDA_DistilBERT project")
-out_dir.mkdir(parents=True, exist_ok=True)
 
 data = pd.read_csv(out_dir / 'full_set.csv').dropna(subset= 'reason_for_recall')
 
