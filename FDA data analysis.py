@@ -1,8 +1,9 @@
+# Put your own save location in!!!
 import pandas as pd
 from pathlib import Path
 import matplotlib.pyplot as plt
 
-out_dir = Path("C:/Users/hunte/Webscrapers/FDA_DistilBERT project/Analysis results")
+out_dir = Path("your save location/Analysis results")
 out_dir.mkdir(parents= True, exist_ok= True)
 
 largest_company = 12
