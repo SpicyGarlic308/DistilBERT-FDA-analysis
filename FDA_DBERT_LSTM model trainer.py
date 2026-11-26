@@ -61,9 +61,9 @@ def encode(texts):
     return enc["input_ids"], enc["attention_mask"]
 
 # open up file and set up label encoder
-csv_path = r"C:\Users\hunte\Webscrapers\FDA_DistilBERT project\train_set.csv"
+csv_path = r"your save location\train_set.csv"
 le = LabelEncoder()
-out_dir = Path("C:/Users/hunte/Webscrapers/FDA_DistilBERT project")
+out_dir = Path("your save location")
 out_dir.mkdir(parents=True, exist_ok=True)
 
 # preprocess data
@@ -148,7 +148,7 @@ model.fit(trainX, trainY,
           verbose=1)
 
 # save model 
-model.save(r"C:\Users\hunte\Webscrapers\FDA_DistilBERT project\LSTM Model.keras")
+model.save(out_dir / "LSTM Model.keras")
 
 probs = model.predict(testX)
 y_pred = probs.argmax(axis=1) # create y pred in order to do the classification summary and confusion matrix
@@ -167,8 +167,8 @@ model_class_to_save = pd.DataFrame(classification_report(testY, y_pred,
                                            )).T
 model_confusion_matrix = pd.DataFrame(confusion_matrix(testY, y_pred, labels=range(len(class_targets))), index=class_targets, columns=class_targets)
 
-model_confusion_matrix.to_csv(r"C:\Users\hunte\Webscrapers\FDA_DistilBERT project\LSTMConfusionMatrix.csv")
-model_class_to_save.to_csv(r"C:\Users\hunte\Webscrapers\FDA_DistilBERT project\LSTMClassificationSummary.csv")
+model_confusion_matrix.to_csv(out_dir / "LSTMConfusionMatrix.csv")
+model_class_to_save.to_csv(out_dir / "LSTMClassificationSummary.csv")
 
 print(model_class_report)
 print(model_confusion_matrix)
@@ -238,8 +238,8 @@ DBERTmodel_confusion_matrix = pd.DataFrame(confusion_matrix(testY, y_pred,
                                                            index=class_targets, columns=class_targets
                                                            )
 
-DBERTmodel_confusion_matrix.to_csv(r"C:\Users\hunte\Webscrapers\FDA_DistilBERT project\DBERTConfusionMatrix.csv")
-DBERTmodel_class_to_save.to_csv(r"C:\Users\hunte\Webscrapers\FDA_DistilBERT project\DBERTClassificationSummary.csv")
+DBERTmodel_confusion_matrix.to_csv(out_dir / "DBERTConfusionMatrix.csv")
+DBERTmodel_class_to_save.to_csv(out_dir / "DBERTClassificationSummary.csv")
 
 # save the model
 DBERTmodel.save_weights(out_dir / "recalls.weights.h5")
