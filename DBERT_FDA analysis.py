@@ -1,3 +1,4 @@
+# Make sure to put your own save location in!!!
 import pandas as pd
 from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
 import tensorflow as tf
@@ -47,7 +48,7 @@ def create_bert_input_features(tokenizer, docs, max_seq_length):
     
     return encoded
 
-csv_path = r"C:\Users\hunte\Webscrapers\FDA_DistilBERT project\train_set.csv"
+csv_path = r"your_save_location\train_set.csv"
 t = Tokenizer(oov_token='<UNK>')
 le = LabelEncoder()
 EPOCHS = 5
