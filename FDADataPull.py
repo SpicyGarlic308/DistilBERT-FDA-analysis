@@ -1,3 +1,5 @@
+# Put your own save location in!!
+# Pulls the data from the fda website
 import requests
 import json
 import pandas as pd
