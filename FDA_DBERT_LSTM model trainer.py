@@ -87,11 +87,11 @@ def predict_logits(model, dl):
         return torch.cat([model(i.to(device), m.to(device)).cpu() for i, m, _ in dl])
 
 # open up file and set up label encoder
-csv_path = Path("C:/Users/erikk/OneDrive/Desktop/DistilBERT-FDA-analysis-main")
+csv_path = Path("your/path/to csv/file/here") # where the training set is saved at
 le = LabelEncoder()
-model_report_dir = Path("C:/Users/erikk/OneDrive/Desktop/DistilBERT-FDA-analysis-main/model_reports")
+model_report_dir = Path("your/path/here/model_reports") # where to save accuracy info for models
 model_report_dir.mkdir(parents=True, exist_ok=True)
-save_dir = Path("C:/Users/erikk/OneDrive/Desktop/DistilBERT-FDA-analysis-main/model_functions")
+save_dir = Path("your/path/here/model_functions") # where to save tokenizer and other model parameters
 save_dir.mkdir(parents= True, exist_ok= True)
 
 # preprocess data
