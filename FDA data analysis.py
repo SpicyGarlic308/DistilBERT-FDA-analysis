@@ -2,8 +2,13 @@
 import pandas as pd
 from pathlib import Path
 import matplotlib.pyplot as plt
+import json
 
-out_dir = Path("your save location/Analysis results")
+# Example usage
+save_path = Path(r"C:\Users\erikk\OneDrive\Desktop\DistilBERT-FDA-analysis-main\DBERT_LSTM analysis")
+save_path.mkdir(parents= True, exist_ok= True)
+
+out_dir = Path(r"C:\Users\erikk\OneDrive\Desktop\DistilBERT-FDA-analysis-main")
 out_dir.mkdir(parents= True, exist_ok= True)
 
 largest_company = 12
@@ -35,12 +40,19 @@ columns_to_drop = [
     'openfda.pharm_class_cs',
     'openfda.pharm_class_pe'
 ]
-data = pd.read_csv(out_dir / "predicted_output.csv").drop(columns = columns_to_drop)
+data = pd.read_csv(out_dir / "prediction file.csv").drop(columns = columns_to_drop)
 data['termination_date'].fillna(0, inplace = True)
 
-class_list = list(set(data.LSTM_prediction))
+with open(out_dir / "model_functions" / "col_mapping.json", 'r') as file:
+    class_dict = json.load(file)
+reverse = {i: name for name, i in class_dict.items()}
+data["DBERT_predicted_cat"] = [reverse[c] for c in data["DBERT_predicted_cat"]]
+data["lstm_predicted_cat"] = [reverse[c] for c in data["lstm_predicted_cat"]]
+
+class_list = list(reverse.values())
 class_list_len = len(class_list)
-date_columns = ['recall_initiation_date',
+date_columns = [
+                'recall_initiation_date',
                 'center_classification_date',
                 'termination_date',
                 'report_date'
@@ -77,8 +89,8 @@ print(data.info())
 #######################################
 # Total recall count by company
 
-LSTMcompany_recall_count = pd.DataFrame(data.groupby('recalling_firm')['LSTM_prediction'].count().nlargest(largest_company))
-DBERTcompany_recall_count = pd.DataFrame(data.groupby('recalling_firm')['DBERT_prediction'].count().nlargest(largest_company))
+LSTMcompany_recall_count = pd.DataFrame(data.groupby('recalling_firm')['lstm_predicted_cat'].count().nlargest(largest_company))
+DBERTcompany_recall_count = pd.DataFrame(data.groupby('recalling_firm')['DBERT_predicted_cat'].count().nlargest(largest_company))
 
 
 ######################################
@@ -88,7 +100,7 @@ DBERTcompany_recall_count = pd.DataFrame(data.groupby('recalling_firm')['DBERT_p
 company_offender_list = DBERTcompany_recall_count.index.tolist()
 company_offender_df = data[data.recalling_firm.isin(company_offender_list)]
 
-offender_recall_cats_count = company_offender_df.groupby(['recalling_firm', 'DBERT_prediction']).size().unstack(fill_value=0)
+offender_recall_cats_count = company_offender_df.groupby(['recalling_firm', 'DBERT_predicted_cat']).size().unstack(fill_value=0)
 
 ax6 = offender_recall_cats_count.plot.bar(width=0.7, rot=25, title= f"Top {largest_company} companies by recall cat count",
                      xlabel="Company", ylabel="Total count")
@@ -99,8 +111,8 @@ plt.tight_layout()
 
 #######################################
 # table counts for each recall category
-lstm_count = data.groupby('LSTM_prediction').count().recalling_firm.nlargest(largest_company)
-dbert_count = data.groupby('DBERT_prediction').count().recalling_firm.nlargest(largest_company)
+lstm_count = data.groupby('lstm_predicted_cat').count().recalling_firm.nlargest(largest_company)
+dbert_count = data.groupby('DBERT_predicted_cat').count().recalling_firm.nlargest(largest_company)
 lstm_count.to_csv(out_dir / 'lstm_cat_count.csv')
 dbert_count.to_csv(out_dir / 'dbert_cat_count.csv')
 
@@ -109,8 +121,8 @@ dbert_count.to_csv(out_dir / 'dbert_cat_count.csv')
 #######################################
 # bar graph visual for counts.
 counts = pd.DataFrame({
-    "DistilBERT": data.groupby('DBERT_prediction').size(),
-    "LSTM": data.groupby('LSTM_prediction').size(),
+    "DistilBERT": data.groupby('DBERT_predicted_cat').size(),
+    "LSTM": data.groupby('lstm_predicted_cat').size(),
 }).reindex(class_list, fill_value=0)
 
 ax7 = counts.plot.bar(width=0.7, rot=45, title="LSTM v. DistilBERT category counts",
@@ -118,7 +130,7 @@ ax7 = counts.plot.bar(width=0.7, rot=45, title="LSTM v. DistilBERT category coun
 ax7.legend(title="Dataset", loc="upper right")
 plt.setp(ax7.get_xticklabels(), ha="right", rotation_mode="anchor")
 plt.tight_layout()
-plt.savefig(out_dir / 'count bar graph.png', dpi = 300, bbox_inches= 'tight')
+plt.savefig(save_path / 'count bar graph.png', dpi = 300, bbox_inches= 'tight')
 # plt.show()
 
 #######################################
@@ -128,5 +140,5 @@ ax8 = mandated_how.plot.bar(width=0.7, rot=45, title="Total voluntary count",
                      xlabel="Mandated how?", ylabel="Count")
 
 # Save all plots to analysis folder
-[ax.figure.savefig(out_dir / f"ax{i}.png", dpi=300, bbox_inches="tight")
+[ax.figure.savefig(save_path / f"ax{i}.png", dpi=300, bbox_inches="tight")
  for i, ax in enumerate([ax1, ax2, ax3, ax6, ax7, ax8], start=1)]
