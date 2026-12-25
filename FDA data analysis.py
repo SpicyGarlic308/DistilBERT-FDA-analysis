@@ -5,10 +5,10 @@ import matplotlib.pyplot as plt
 import json
 
 # Example usage
-save_path = Path(r"C:\Users\erikk\OneDrive\Desktop\DistilBERT-FDA-analysis-main\DBERT_LSTM analysis")
+save_path = Path("your/save/path/for/analysis/here") # this is the file location to save your analysis at.
 save_path.mkdir(parents= True, exist_ok= True)
 
-out_dir = Path(r"C:\Users\erikk\OneDrive\Desktop\DistilBERT-FDA-analysis-main")
+out_dir = Path("your/path/to/open/csv/file/here") # this is for the csv file to analyze and column mapping
 out_dir.mkdir(parents= True, exist_ok= True)
 
 largest_company = 12
